@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Herry Yustiana Yusuf | Konsultan Sistem Informasi & RPAM</title>
+<style>
+  :root{
+    --ink:#0d2a32;
+    --teal:#103b46;
+    --teal-deep:#0a2730;
+    --gold:#e0a83c;
+    --gold-soft:#f2c569;
+    --cream:#f6f3ec;
+    --line:rgba(255,255,255,0.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Source Sans Pro', Arial, sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{
+    font-family:'Georgia', 'Times New Roman', serif;
+    letter-spacing:0.01em;
+  }
+  .container{max-width:1120px;margin:0 auto;padding:0 32px;}
+
+  /* HEADER */
+  header{
+    position:fixed;top:0;left:0;right:0;
+    background:rgba(10,39,48,0.92);
+    backdrop-filter:blur(6px);
+    z-index:100;
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;justify-content:space-between;align-items:center;padding:16px 32px;max-width:1120px;margin:0 auto;}
+  .logo{color:var(--cream);font-family:'Georgia',serif;font-size:1.3rem;font-weight:bold;letter-spacing:0.05em;}
+  .logo span{color:var(--gold);}
+  .nav-links{display:flex;gap:28px;}
+  .nav-links a{color:var(--cream);text-decoration:none;font-size:0.92rem;letter-spacing:0.04em;opacity:0.85;transition:opacity 0.2s, color 0.2s;}
+  .nav-links a:hover, .nav-links a:focus{opacity:1;color:var(--gold-soft);}
+
+  /* HERO */
+  .hero{
+    background:linear-gradient(120deg, var(--teal-deep) 0%, var(--teal) 60%, #1a4a57 100%);
+    color:var(--cream);
+    padding:160px 0 90px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    right:-120px; top:-120px;
+    width:420px;height:420px;
+    border:1px solid var(--line);
+    border-radius:50%;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    right:60px; bottom:-160px;
+    width:260px;height:260px;
+    border:1px solid var(--line);
+    border-radius:50%;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap:60px;
+    align-items:center;
+    position:relative;
+    z-index:1;
+  }
+  .eyebrow{
+    color:var(--gold-soft);
+    font-size:0.82rem;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    margin-bottom:18px;
+    font-weight:600;
+  }
+  .hero h1{
+    font-size:3.1rem;
+    line-height:1.15;
+    margin-bottom:8px;
+    font-weight:700;
+  }
+  .hero .role{
+    font-size:1.25rem;
+    color:var(--gold-soft);
+    margin-bottom:22px;
+    font-family:'Georgia',serif;
+    font-style:italic;
+  }
+  .hero p.lead{
+    font-size:1.05rem;
+    max-width:520px;
+    color:#dce8ea;
+    margin-bottom:32px;
+  }
+  .badges{display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;}
+  .badge{
+    border:1px solid var(--line);
+    padding:10px 18px;
+    border-radius:999px;
+    font-size:0.85rem;
+    color:var(--cream);
+    display:flex;align-items:center;gap:8px;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);}
+  .cta-row{display:flex;gap:16px;margin-top:36px;flex-wrap:wrap;}
+  .btn{
+    display:inline-block;
+    padding:14px 30px;
+    border-radius:4px;
+    font-weight:600;
+    text-decoration:none;
+    font-size:0.95rem;
+    letter-spacing:0.03em;
+    transition:transform 0.2s, box-shadow 0.2s;
+  }
+  .btn-primary{background:var(--gold); color:var(--teal-deep);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 8px 20px rgba(224,168,60,0.35);}
+  .btn-ghost{border:1px solid var(--line); color:var(--cream);}
+  .btn-ghost:hover{border-color:var(--gold-soft); color:var(--gold-soft);}
+
+  /* PORTRAIT CARD */
+  .portrait-wrap{
+    position:relative;
+    display:flex;
+    justify-content:center;
+  }
+  .portrait-card{
+    width:100%;
+    max-width:340px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    padding:14px;
+    background:rgba(255,255,255,0.04);
+    position:relative;
+  }
+  .portrait-card img{
+    width:100%;
+    display:block;
+    border-radius:3px;
+    filter: saturate(0.92) contrast(1.02);
+  }
+  .portrait-tag{
+    position:absolute;
+    bottom:-18px; left:50%;
+    transform:translateX(-50%);
+    background:var(--gold);
+    color:var(--teal-deep);
+    padding:8px 22px;
+    font-size:0.78rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    border-radius:999px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+
+  /* SECTION GENERAL */
+  section{padding:90px 0;}
+  .section-head{margin-bottom:48px; max-width:680px;}
+  .section-head .eyebrow{color:var(--gold);}
+  .section-head h2{font-size:2.2rem; font-weight:700; color:var(--teal-deep);}
+  .section-head p{color:#5b6e72; margin-top:12px; font-size:1.02rem;}
+
+  /* ABOUT */
+  .about{background:var(--cream);}
+  .about-grid{display:grid; grid-template-columns: 1fr 1fr; gap:60px; align-items:start;}
+  .about-grid p{margin-bottom:16px; color:#3c4d50; font-size:1.02rem;}
+  .timeline{border-left:2px solid var(--gold); padding-left:24px; display:flex; flex-direction:column; gap:22px;}
+  .tl-item .year{font-weight:700; color:var(--teal); font-family:'Georgia',serif; font-size:1.05rem;}
+  .tl-item .desc{color:#5b6e72; font-size:0.95rem; margin-top:2px;}
+
+  /* EXPERTISE */
+  .expertise{background:#fff;}
+  .exp-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:28px;}
+  .exp-card{
+    border:1px solid #e6e0d4;
+    border-radius:8px;
+    padding:32px 26px;
+    transition:border-color 0.25s, transform 0.25s;
+    background:linear-gradient(180deg,#fff, #fbf9f4);
+  }
+  .exp-card:hover{border-color:var(--gold); transform:translateY(-4px);}
+  .exp-num{
+    font-family:'Georgia',serif;
+    font-size:0.85rem;
+    color:var(--gold);
+    letter-spacing:0.15em;
+    margin-bottom:14px;
+    font-weight:700;
+  }
+  .exp-card h3{font-size:1.15rem; color:var(--teal-deep); margin-bottom:10px;}
+  .exp-card p{color:#5b6e72; font-size:0.93rem;}
+
+  /* HIGHLIGHT - TOLOK UKUR */
+  .highlight{
+    background:var(--teal-deep);
+    color:var(--cream);
+    position:relative;
+    overflow:hidden;
+  }
+  .highlight::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:
+      repeating-linear-gradient(115deg, rgba(224,168,60,0.045) 0px, rgba(224,168,60,0.045) 2px, transparent 2px, transparent 60px);
+  }
+  .highlight-inner{
+    position:relative; z-index:1;
+    display:grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap:56px;
+    align-items:center;
+  }
+  .gauge-wrap{display:flex; justify-content:center;}
+  .highlight h2{font-size:2rem; color:#fff; margin-bottom:6px;}
+  .highlight .eyebrow{color:var(--gold-soft);}
+  .highlight p{color:#cfdde0; margin-bottom:14px; font-size:1.02rem;}
+  .highlight ul{list-style:none; margin:22px 0; display:flex; flex-direction:column; gap:12px;}
+  .highlight ul li{
+    display:flex; gap:12px; align-items:flex-start;
+    color:#e6eef0; font-size:0.97rem;
+  }
+  .highlight ul li::before{
+    content:"";
+    flex-shrink:0;
+    width:10px;height:10px;
+    margin-top:6px;
+    background:var(--gold);
+    transform:rotate(45deg);
+  }
+
+  /* CONTACT */
+  .contact{background:var(--cream);}
+  .contact-grid{
+    display:grid;
+    grid-template-columns: 1fr 1fr;
+    gap:50px;
+    background:#fff;
+    border:1px solid #e6e0d4;
+    border-radius:10px;
+    padding:50px;
+  }
+  .contact-info h3{font-size:1.6rem; color:var(--teal-deep); margin-bottom:14px; font-family:'Georgia',serif;}
+  .contact-info p{color:#5b6e72; margin-bottom:24px;}
+  .contact-list{display:flex; flex-direction:column; gap:16px;}
+  .contact-list a, .contact-list span{
+    display:flex; align-items:center; gap:14px;
+    color:var(--teal-deep);
+    text-decoration:none;
+    font-size:0.98rem;
+    font-weight:600;
+  }
+  .contact-list a:hover{color:var(--gold);}
+  .ic{
+    width:38px;height:38px;
+    border-radius:50%;
+    background:var(--teal-deep);
+    color:var(--gold-soft);
+    display:flex; align-items:center; justify-content:center;
+    font-size:0.95rem; font-weight:700;
+    flex-shrink:0;
+  }
+  .quote-box{
+    background:var(--teal-deep);
+    color:var(--cream);
+    border-radius:8px;
+    padding:36px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    position:relative;
+  }
+  .quote-box .mark{font-family:'Georgia',serif; font-size:3.4rem; color:var(--gold); line-height:1; margin-bottom:12px;}
+  .quote-box p{font-family:'Georgia',serif; font-size:1.15rem; font-style:italic; color:#e6eef0; margin-bottom:18px;}
+  .quote-box .sig{color:var(--gold-soft); font-weight:700; letter-spacing:0.05em; font-size:0.9rem;}
+
+  /* FOOTER */
+  footer{
+    background:var(--teal-deep);
+    color:#9fb4b8;
+    text-align:center;
+    padding:36px 0;
+    font-size:0.88rem;
+    border-top:1px solid var(--line);
+  }
+  footer span{color:var(--gold-soft);}
+
+  /* RESPONSIVE */
+  @media (max-width: 860px){
+    .hero-grid, .about-grid, .highlight-inner, .contact-grid{grid-template-columns:1fr;}
+    .exp-grid{grid-template-columns:1fr;}
+    .hero{padding:130px 0 70px;}
+    .hero h1{font-size:2.2rem;}
+    .nav-links{display:none;}
+    .portrait-wrap{order:-1; margin-bottom:30px;}
+    .contact-grid{padding:30px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">Herry Yustiana <span>Yusuf</span></div>
+    <nav class="nav-links">
+      <a href="#tentang">Tentang</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#rpam">Tolok Ukur BUMD</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow">Konsultan Sistem Informasi & Manajemen Aset BUMD Air Minum</div>
+      <h1>Kreatif, Fokus,<br>Berkontribusi.</h1>
+      <p class="role">Solusi digital. Hasil nyata. Dampak berkelanjutan.</p>
+      <p class="lead">Lebih dari tiga dekade membangun sistem informasi, jaringan, dan manajemen aset untuk PDAM/PERUMDA Air Minum di seluruh Indonesia — dari Bandung, Subang, Palembang, hingga Jayapura. M.Kom, akademisi, dan fasilitator nasional RPAM Kementerian PUPR.</p>
+      <div class="badges">
+        <div class="badge"><span class="dot"></span>40+ Tahun Pengalaman IT & PDAM</div>
+        <div class="badge"><span class="dot"></span>Fasilitator RPAM Nasional</div>
+        <div class="badge"><span class="dot"></span>M.Kom Sistem Informasi</div>
+      </div>
+      <div class="cta-row">
+        <a href="#kontak" class="btn btn-primary">Hubungi Saya</a>
+        <a href="#rpam" class="btn btn-ghost">Tolok Ukur Kinerja BUMD →</a>
+      </div>
+    </div>
+    <div class="portrait-wrap">
+      <div class="portrait-card">
+        <img src="foto-herry.png" alt="Foto Herry Yustiana Yusuf">
+        <div class="portrait-tag">Bandung, Jawa Barat</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="tentang">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--gold); font-size:0.82rem; letter-spacing:0.22em; text-transform:uppercase; font-weight:600; margin-bottom:14px;">Tentang Saya</div>
+      <h2>Dari ruang kelas hingga ruang server PDAM</h2>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>Saya Herry Yustiana Yusuf, lahir di Bandung pada 1 Januari 1965. Perjalanan saya di dunia teknologi informasi dimulai sejak akhir 1980-an — mengajar di berbagai lembaga pelatihan komputer, menulis materi pemrograman, hingga membangun sistem informasi untuk instansi pemerintah dan perusahaan swasta.</p>
+        <p>Sejak 1999 saya bergabung dengan PDAM Kota Bandung, dan sejak itu fokus saya mengarah pada satu hal: membantu BUMD Air Minum di Indonesia bertransformasi secara digital — mulai dari Sistem Informasi Geografis kepelanggangan, manajemen aset, absensi, penggajian, hingga dokumen RPAM (Rencana Pengamanan Air Minum).</p>
+        <p>Saya percaya, teknologi paling bermanfaat ketika ia menyelesaikan masalah nyata di lapangan — bukan sekadar aplikasi yang indah di atas kertas. Itulah mengapa setiap proyek saya selalu dimulai dari memahami kebutuhan operator, bukan dari template.</p>
+        <p>Jika Anda — terutama rekan-rekan di PDAM/PERUMDA — membutuhkan pendampingan, konsultasi, atau pelatihan terkait sistem informasi, manajemen aset, atau RPAM, saya dengan senang hati membantu.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item"><div class="year">1999</div><div class="desc">Bergabung sebagai pegawai tetap PDAM Kota Bandung, mengembangkan berbagai sistem informasi internal.</div></div>
+        <div class="tl-item"><div class="year">2011</div><div class="desc">Meraih gelar Magister Komputer (M.Kom) — Rekayasa Sistem Informasi, STMIK LIKMI Bandung.</div></div>
+        <div class="tl-item"><div class="year">2017</div><div class="desc">Dipercaya sebagai Fasilitator RPAM Nasional oleh Kementerian PUPR.</div></div>
+        <div class="tl-item"><div class="year">2019</div><div class="desc">Kepala Managed Service PT. Tirta Gemah Ripah, Jawa Barat.</div></div>
+        <div class="tl-item"><div class="year">2023</div><div class="desc">Membangun Sistem Informasi Manajemen Aset Perumda Tirta Musi, Palembang.</div></div>
+        <div class="tl-item"><div class="year">2024–2025</div><div class="desc">Tim Review Indikator Kinerja PDAM Indonesia (KIAT) — Kementerian PUPR.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="expertise" id="keahlian">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--gold); font-size:0.82rem; letter-spacing:0.22em; text-transform:uppercase; font-weight:600; margin-bottom:14px;">Bidang Keahlian</div>
+      <h2>Bagaimana saya dapat membantu</h2>
+      <p>Tiga area kerja utama yang saya tekuni selama bertahun-tahun, dengan fokus khusus pada sektor air minum.</p>
+    </div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="exp-num">SIM & APLIKASI</div>
+        <h3>Sistem Informasi & Aplikasi Khusus PDAM</h3>
+        <p>Perancangan dan pembangunan aplikasi manajemen aset, kepelanggangan (GIS), penggajian, absensi, tata naskah dinas, hingga pendaftaran pelanggan online.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">RPAM & TOLOK UKUR</div>
+        <h3>Pendampingan RPAM & Indikator Kinerja</h3>
+        <p>Penyusunan dokumen Rencana Pengamanan Air Minum (RPAM) operator, serta pemahaman dan penerapan sistem tolok ukur kinerja BUMD Air Minum terbaru.</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-num">JARINGAN & PELATIHAN</div>
+        <h3>Infrastruktur, Linux & Pelatihan</h3>
+        <p>Instalasi jaringan komputer & intranet, administrasi Linux, serta pelatihan/sosialisasi bagi staf dan operator — berdasarkan pengalaman mengajar sejak 1993.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="highlight" id="rpam">
+  <div class="container highlight-inner">
+    <div class="gauge-wrap">
+      <svg width="320" height="320" viewBox="0 0 320 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustrasi tolok ukur kinerja BUMD Air Minum">
+        <circle cx="160" cy="160" r="140" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="2"/>
+        <path d="M40 160 A120 120 0 0 1 280 160" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="20" stroke-linecap="round"/>
+        <path d="M40 160 A120 120 0 0 1 230 67" fill="none" stroke="#e0a83c" stroke-width="20" stroke-linecap="round"/>
+        <g stroke="#f2c569" stroke-width="2">
+          <line x1="160" y1="160" x2="225" y2="95"/>
+        </g>
+        <circle cx="160" cy="160" r="9" fill="#f2c569"/>
+        <text x="160" y="215" text-anchor="middle" fill="#ffffff" font-family="Georgia, serif" font-size="34" font-weight="700">KIAT</text>
+        <text x="160" y="245" text-anchor="middle" fill="#cfdde0" font-family="Arial, sans-serif" font-size="13" letter-spacing="2">INDIKATOR KINERJA</text>
+        <text x="40" y="180" fill="#9fb4b8" font-family="Arial, sans-serif" font-size="12">Sehat</text>
+        <text x="270" y="90" text-anchor="end" fill="#9fb4b8" font-family="Arial, sans-serif" font-size="12">Belum Sehat</text>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow" style="color:var(--gold-soft); font-size:0.82rem; letter-spacing:0.22em; text-transform:uppercase; font-weight:600; margin-bottom:14px;">Sedang Disosialisasikan</div>
+      <h2>Sistem Tolok Ukur Kinerja BUMD Air Minum</h2>
+      <p>Saat ini saya aktif mensosialisasikan sistem tolok ukur kinerja terbaru untuk BUMD Air Minum di Indonesia, sejalan dengan peran saya dalam Tim Review Indikator Kinerja PDAM (KIAT) bersama Kementerian PUPR.</p>
+      <ul>
+        <li>Memahami struktur dan komponen indikator kinerja yang baru.</li>
+        <li>Memetakan kondisi PDAM/PERUMDA Anda terhadap tolok ukur tersebut.</li>
+        <li>Menyiapkan data dan dokumen pendukung untuk penilaian kinerja.</li>
+        <li>Pendampingan langsung maupun daring (webinar/online).</li>
+      </ul>
+      <p>Jika rekan-rekan di PDAM/PERUMDA membutuhkan bantuan memahami atau menerapkan sistem ini, jangan ragu untuk menghubungi saya — lihat kontak di bawah.</p>
+      <a href="#kontak" class="btn btn-primary">Diskusikan Kebutuhan Anda</a>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontak">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow" style="color:var(--gold); font-size:0.82rem; letter-spacing:0.22em; text-transform:uppercase; font-weight:600; margin-bottom:14px;">Mari Terhubung</div>
+      <h2>Punya pertanyaan atau butuh pendampingan?</h2>
+      <p>Saya terbuka untuk konsultasi, pelatihan, maupun pengembangan sistem informasi bagi PDAM/PERUMDA dan instansi lainnya. Hubungi saya melalui salah satu kanal berikut.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h3>Kontak Langsung</h3>
+        <p>Respon biasanya saya berikan dalam 1–2 hari kerja melalui WhatsApp atau email.</p>
+        <div class="contact-list">
+          <a href="mailto:rietiana@gmail.com"><span class="ic">@</span> rietiana@gmail.com</a>
+          <a href="https://wa.me/6281214856527" target="_blank" rel="noopener"><span class="ic">WA</span> 0812-1485-6527</a>
+          <a href="https://www.facebook.com/profile.php?id=61586431030179" target="_blank" rel="noopener"><span class="ic">f</span> Facebook</a>
+          <a href="https://www.instagram.com/ciptadigita/" target="_blank" rel="noopener"><span class="ic">ig</span> @ciptadigita</a>
+          <a href="https://www.threads.net/@rietiana" target="_blank" rel="noopener"><span class="ic">@</span> Threads — @rietiana</a>
+          <span><span class="ic">📍</span> Jl. Moh. Ramdhan No. 85, Bandung</span>
+        </div>
+      </div>
+      <div class="quote-box">
+        <div class="mark">“</div>
+        <p>Kreatif dalam mencari solusi, fokus pada hasil, dan berkontribusi untuk dampak yang berkelanjutan — itu cara saya bekerja, dan saya senang berbagi pengalaman ini dengan siapa pun yang membutuhkan.</p>
+        <div class="sig">— Herry Yustiana Yusuf, M.Kom</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    © 2026 Herry Yustiana Yusuf — <span>Kreatif. Fokus. Berkontribusi.</span>
+  </div>
+</footer>
+
+</body>
+</html>
